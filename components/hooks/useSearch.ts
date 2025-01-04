@@ -10,7 +10,6 @@ export function useSearch(data: Product[] | undefined) {
     
     const filtered = data.filter((product) => 
       product.title.toLowerCase().includes(search.toLowerCase()) ||
-      product.category.toLowerCase().includes(search.toLowerCase()) ||
       product.description.toLowerCase().includes(search.toLowerCase())
     );
     
