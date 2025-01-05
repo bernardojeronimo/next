@@ -87,12 +87,11 @@ export default function Page() {
   };
 
   const handlePurchase = () => {
-    const productIds = cartItems.flatMap((item) => Array(item.quantity).fill(item.id));
     
     fetch('https://deisishop.pythonanywhere.com/buy/', {
       method: 'POST',
       body: JSON.stringify({
-        products: cartItems.map((item) => item.id),
+        products: cartItems.flatMap((item) => Array(item.quantity).fill(item.id)),
         student: isStudent,
         coupon: coupon,
         name: name,
